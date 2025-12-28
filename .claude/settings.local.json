@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(vercel domains add:*)",
+      "Bash(vercel logs:*)",
+      "Bash(npm run build:*)",
+      "Bash(cat:*)",
+      "Bash(vercel promote:*)",
+      "Bash(npm show:*)",
+      "Bash(npm install:*)",
+      "Bash(npx rimraf node_modules .next)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "supabase",
+    "tosspayments"
+  ],
+  "disabledMcpjsonServers": [
+    "sequential-thinking",
+    "context7"
+  ]
+}

@@ -1,0 +1,22 @@
+# Browserslist configuration
+# 최신 브라우저만 타겟팅하여 폴리필 최소화
+
+# Production (프로덕션 빌드)
+[production]
+> 0.5% and last 2 versions
+not dead
+not IE 11
+not op_mini all
+
+# Development (개발 빌드)
+[development]
+last 1 chrome version
+last 1 firefox version
+last 1 safari version
+
+# Modern browsers only (가장 최적화된 설정)
+[modern]
+last 2 Chrome versions
+last 2 Firefox versions
+last 2 Safari versions
+last 2 Edge versions

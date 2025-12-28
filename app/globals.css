@@ -1,0 +1,1176 @@
+/* Pretendard 폰트 전체 통일 */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================
+   LUCKBERRY DESIGN SYSTEM - Deep Navy & Gold
+   신비로운 밤하늘 + 금빛 프리미엄
+   ============================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-pretendard), 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-serif: var(--font-pretendard), 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+
+  /* Sidebar Colors */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  /* Chart Colors */
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  /* Core Colors */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Luckberry Custom Colors */
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-navy: var(--navy);
+  --color-navy-light: var(--navy-light);
+  --color-navy-dark: var(--navy-dark);
+  --color-mystic: var(--mystic);
+
+  /* Rose Gold System */
+  --color-rose: var(--rose);
+  --color-rose-light: var(--rose-light);
+  --color-rose-dark: var(--rose-dark);
+  --color-warm-white: var(--warm-white);
+
+  /* Radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* ===== Light Theme: Warm Cream + Gold ===== */
+  --background: #FEFCF8;
+  --foreground: #1A1A2E;
+
+  --card: #FFFDF7;
+  --card-foreground: #1A1A2E;
+
+  --popover: #FFFDF7;
+  --popover-foreground: #1A1A2E;
+
+  /* Primary: Celestial Gold */
+  --primary: #C5A572;
+  --primary-foreground: #1A1A2E;
+
+  /* Secondary: Deep Navy */
+  --secondary: #1A1A2E;
+  --secondary-foreground: #F5EFE6;
+
+  --muted: #F5EFE6;
+  --muted-foreground: #8B8B9B;
+
+  --accent: #E8DFD0;
+  --accent-foreground: #1A1A2E;
+
+  --destructive: #E74C3C;
+
+  --border: #E8DFD0;
+  --input: #E8DFD0;
+  --ring: #C5A572;
+
+  /* Chart Colors - Mystical Palette */
+  --chart-1: #C5A572;
+  --chart-2: #1A1A2E;
+  --chart-3: #7B68A6;
+  --chart-4: #4A90A4;
+  --chart-5: #E74C3C;
+
+  /* Luckberry Custom */
+  --gold: #C5A572;
+  --gold-light: #D4B896;
+  --gold-dark: #A68B5B;
+  --navy: #1A1A2E;
+  --navy-light: #2D2D44;
+  --navy-dark: #0F0F1A;
+  --mystic: #7B68A6;
+
+  /* Rose Gold System (Modern Premium) */
+  --rose: #B76E79;
+  --rose-light: #D4A5A5;
+  --rose-dark: #9A5B65;
+  --rose-glow: rgba(183, 110, 121, 0.3);
+  --warm-white: #F5E6E8;
+
+  /* Sidebar */
+  --sidebar: #1A1A2E;
+  --sidebar-foreground: #F5EFE6;
+  --sidebar-primary: #C5A572;
+  --sidebar-primary-foreground: #1A1A2E;
+  --sidebar-accent: #2D2D44;
+  --sidebar-accent-foreground: #F5EFE6;
+  --sidebar-border: #2D2D44;
+  --sidebar-ring: #C5A572;
+}
+
+/* ===== Admin Light Theme Override ===== */
+/* 관리자 페이지는 라이트 모드 강제 적용 */
+.admin-light,
+.admin-light * {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --primary: #0f172a;
+  --primary-foreground: #f8fafc;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+
+  --destructive: #ef4444;
+
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #0f172a;
+}
+
+/* ===== Base Styles ===== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 헤딩 폰트 - Pretendard 통일 */
+  h1, h2, h3 {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Focus 상태 개선 */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* ===== Typography Utilities ===== */
+@layer utilities {
+  /* 헤딩 폰트 유틸리티 클래스 - Pretendard 통일 */
+  .font-serif-heading {
+    font-family: var(--font-pretendard), 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* ===== 타이포그래피 스케일 (Mobile-First) ===== */
+
+  /* Display - 히어로, 대형 헤드라인 */
+  .text-display {
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl;
+    @apply font-bold leading-[1.15] tracking-tight;
+  }
+
+  /* Headline - 섹션 타이틀 */
+  .text-headline {
+    @apply text-2xl sm:text-3xl md:text-4xl;
+    @apply font-bold leading-[1.25] tracking-tight;
+  }
+
+  /* Title - 카드/블록 타이틀 */
+  .text-title {
+    @apply text-xl sm:text-2xl md:text-3xl;
+    @apply font-semibold leading-[1.3];
+  }
+
+  /* Subtitle - 보조 텍스트 */
+  .text-subtitle {
+    @apply text-lg sm:text-xl md:text-2xl;
+    @apply font-medium leading-[1.4];
+  }
+
+  /* Body Large - 강조된 본문 */
+  .text-body-lg {
+    @apply text-lg md:text-xl;
+    @apply leading-[1.7];
+  }
+
+  /* Body - 일반 본문 */
+  .text-body {
+    @apply text-base md:text-lg;
+    @apply leading-[1.75];
+  }
+
+  /* Body Small - 작은 본문 */
+  .text-body-sm {
+    @apply text-sm md:text-base;
+    @apply leading-[1.6];
+  }
+
+  /* Caption - 캡션, 레이블 */
+  .text-caption {
+    @apply text-xs sm:text-sm;
+    @apply leading-[1.5] tracking-wide;
+  }
+
+  /* ===== 여백/간격 유틸리티 ===== */
+
+  /* 섹션 내 요소 간격 */
+  .space-section {
+    @apply space-y-8 sm:space-y-10 md:space-y-12;
+  }
+
+  /* 콘텐츠 블록 간격 */
+  .space-content {
+    @apply space-y-6 sm:space-y-8;
+  }
+
+  /* 작은 요소 간격 */
+  .space-tight {
+    @apply space-y-3 sm:space-y-4;
+  }
+
+  /* 모바일 안전 패딩 */
+  .px-safe {
+    @apply px-4 sm:px-6 md:px-8;
+  }
+
+  /* 섹션 간 구분 여백 */
+  .section-gap {
+    @apply py-16 sm:py-20 md:py-24;
+  }
+
+  /* ===== 반응형 컨테이너 유틸리티 ===== */
+
+  /* 텍스트 최대 너비 (가독성 최적화) */
+  .max-w-prose-narrow {
+    @apply max-w-lg mx-auto;
+  }
+
+  .max-w-prose-wide {
+    @apply max-w-3xl mx-auto;
+  }
+
+  /* 카드 그리드 반응형 */
+  .grid-cards {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6;
+  }
+
+  .grid-cards-2 {
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6;
+  }
+}
+
+/* ===== Luckberry Custom Components ===== */
+@layer components {
+  /* 금빛 그라디언트 텍스트 */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #D4B896 0%, #C5A572 50%, #A68B5B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 신비로운 배경 그라디언트 */
+  .bg-mystic-gradient {
+    background: linear-gradient(180deg, #0F0F1A 0%, #1A1A2E 50%, #2D2D44 100%);
+  }
+
+  /* 금빛 테두리 버튼 */
+  .btn-gold {
+    @apply relative overflow-hidden px-6 py-3 font-medium;
+    min-height: 44px;
+    background: linear-gradient(135deg, #C5A572 0%, #D4B896 100%);
+    color: #1A1A2E;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(197, 165, 114, 0.4);
+  }
+
+  .btn-gold:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #0F0F1A, 0 0 0 4px #C5A572;
+  }
+
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-gold:hover::before {
+    left: 100%;
+  }
+
+  /* 네이비 버튼 */
+  .btn-navy {
+    @apply px-6 py-3 font-medium;
+    min-height: 44px;
+    background: #1A1A2E;
+    color: #F5EFE6;
+    border: 1px solid rgba(197, 165, 114, 0.3);
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+  }
+
+  .btn-navy:hover {
+    background: #2D2D44;
+    border-color: #C5A572;
+    box-shadow: 0 0 20px rgba(197, 165, 114, 0.2);
+  }
+
+  .btn-navy:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #0F0F1A, 0 0 0 4px #C5A572;
+  }
+
+  /* 카드 스타일 */
+  .card-mystic {
+    @apply relative overflow-hidden;
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(197, 165, 114, 0.2);
+    border-radius: var(--radius);
+  }
+
+  .card-mystic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C5A572, transparent);
+  }
+
+  /* 별 반짝임 효과 */
+  .stars-bg {
+    position: relative;
+  }
+
+  .stars-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(212, 184, 150, 0.8), transparent),
+      radial-gradient(2px 2px at 40% 70%, rgba(212, 184, 150, 0.6), transparent),
+      radial-gradient(1px 1px at 60% 20%, rgba(212, 184, 150, 0.9), transparent),
+      radial-gradient(1px 1px at 80% 60%, rgba(212, 184, 150, 0.7), transparent),
+      radial-gradient(2px 2px at 10% 80%, rgba(212, 184, 150, 0.5), transparent),
+      radial-gradient(1px 1px at 90% 40%, rgba(212, 184, 150, 0.8), transparent);
+    animation: twinkle 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* 금빛 글로우 효과 */
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(197, 165, 114, 0.3),
+                0 0 40px rgba(197, 165, 114, 0.2),
+                0 0 60px rgba(197, 165, 114, 0.1);
+  }
+
+  /* 섹션 구분선 */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C5A572, transparent);
+  }
+
+  /* ===== Rose Gold Components (Modern Premium) ===== */
+
+  /* 로즈골드 그라디언트 텍스트 */
+  .text-rose-gradient {
+    background: linear-gradient(135deg, #D4A5A5 0%, #B76E79 50%, #9A5B65 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 로즈골드 버튼 */
+  .btn-rose {
+    @apply relative overflow-hidden px-6 py-3 font-medium;
+    min-height: 44px;
+    background: linear-gradient(135deg, #B76E79 0%, #D4A5A5 100%);
+    color: #0F0F1A;
+    border-radius: var(--radius);
+    transition: all 0.3s ease;
+  }
+
+  .btn-rose:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(183, 110, 121, 0.4);
+  }
+
+  .btn-rose:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #0F0F1A, 0 0 0 4px #B76E79;
+  }
+
+  .btn-rose::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-rose:hover::before {
+    left: 100%;
+  }
+
+  /* 로즈골드 글로우 효과 */
+  .glow-rose {
+    box-shadow: 0 0 20px rgba(183, 110, 121, 0.3),
+                0 0 40px rgba(183, 110, 121, 0.2),
+                0 0 60px rgba(183, 110, 121, 0.1);
+  }
+
+  /* 로즈골드 테두리 카드 */
+  .card-rose {
+    @apply relative overflow-hidden;
+    background: rgba(26, 26, 46, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(183, 110, 121, 0.2);
+    border-radius: var(--radius);
+  }
+
+  .card-rose::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B76E79, transparent);
+  }
+
+  /* 섹션 구분선 - 로즈골드 */
+  .divider-rose {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B76E79, transparent);
+  }
+
+  /* ===== Premium Gold System (Enhanced) ===== */
+
+  /* 프리미엄 골드 CTA 버튼 - 최고 우선순위 액션 */
+  .btn-gold-premium {
+    @apply relative overflow-hidden px-8 py-4 font-bold text-lg;
+    min-height: 56px;
+    background: linear-gradient(135deg, #D4B896 0%, #C5A572 50%, #A68B5B 100%);
+    color: #0F0F1A;
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow:
+      0 4px 20px rgba(197, 165, 114, 0.4),
+      0 0 40px rgba(197, 165, 114, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .btn-gold-premium:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+      0 8px 30px rgba(197, 165, 114, 0.5),
+      0 0 60px rgba(197, 165, 114, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-gold-premium:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  .btn-gold-premium::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
+
+  .btn-gold-premium:hover::before {
+    left: 100%;
+  }
+
+  /* 펄스 애니메이션이 있는 CTA */
+  .btn-gold-pulse {
+    animation: gold-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes gold-pulse {
+    0%, 100% {
+      box-shadow:
+        0 4px 20px rgba(197, 165, 114, 0.4),
+        0 0 40px rgba(197, 165, 114, 0.2);
+    }
+    50% {
+      box-shadow:
+        0 6px 28px rgba(197, 165, 114, 0.6),
+        0 0 60px rgba(197, 165, 114, 0.4);
+    }
+  }
+
+  /* 프리미엄 카드 - 골드 글로우 보더 */
+  .card-gold-premium {
+    @apply relative overflow-hidden rounded-2xl;
+    background: linear-gradient(145deg, rgba(26, 26, 46, 0.95) 0%, rgba(15, 15, 26, 0.98) 100%);
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .card-gold-premium::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(212, 184, 150, 0.5) 0%, rgba(197, 165, 114, 0.2) 50%, rgba(166, 139, 91, 0.5) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .card-gold-premium::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(212, 184, 150, 0.6) 50%, transparent 100%);
+  }
+
+  /* 호버 시 글로우 효과 */
+  .card-gold-premium:hover {
+    box-shadow:
+      0 0 30px rgba(197, 165, 114, 0.15),
+      0 20px 40px rgba(0, 0, 0, 0.3);
+  }
+
+  /* 프리미엄 배지 */
+  .badge-gold {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold;
+    background: linear-gradient(135deg, rgba(197, 165, 114, 0.2) 0%, rgba(197, 165, 114, 0.1) 100%);
+    border: 1px solid rgba(197, 165, 114, 0.3);
+    border-radius: 999px;
+    color: #D4B896;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* 프리미엄 구분선 */
+  .divider-gold-premium {
+    height: 2px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(166, 139, 91, 0.3) 15%,
+      rgba(197, 165, 114, 0.8) 50%,
+      rgba(166, 139, 91, 0.3) 85%,
+      transparent 100%
+    );
+    position: relative;
+  }
+
+  .divider-gold-premium::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: #C5A572;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(197, 165, 114, 0.6);
+  }
+
+  /* 골드 하이라이트 텍스트 */
+  .text-gold-highlight {
+    color: #D4B896;
+    text-shadow: 0 0 20px rgba(197, 165, 114, 0.3);
+  }
+
+  /* 가격 강조 스타일 */
+  .price-highlight {
+    @apply relative inline-block;
+    color: #D4B896;
+    font-weight: 800;
+    text-shadow: 0 0 30px rgba(197, 165, 114, 0.5);
+  }
+
+  .price-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #C5A572, transparent);
+    border-radius: 2px;
+  }
+
+  /* 할인 배지 */
+  .discount-badge {
+    @apply inline-flex items-center justify-center px-3 py-1 text-sm font-bold;
+    background: linear-gradient(135deg, #C5A572 0%, #D4B896 100%);
+    color: #0F0F1A;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(197, 165, 114, 0.4);
+  }
+
+  /* 스탯 숫자 강조 */
+  .stat-gold {
+    @apply text-4xl sm:text-5xl font-bold;
+    background: linear-gradient(135deg, #D4B896 0%, #C5A572 50%, #D4B896 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(197, 165, 114, 0.3));
+  }
+
+  /* 아이콘 컨테이너 - 골드 */
+  .icon-gold {
+    @apply flex items-center justify-center w-12 h-12 rounded-xl;
+    background: linear-gradient(135deg, rgba(197, 165, 114, 0.15) 0%, rgba(197, 165, 114, 0.05) 100%);
+    border: 1px solid rgba(197, 165, 114, 0.3);
+    color: #C5A572;
+  }
+
+  /* 체크마크 골드 */
+  .check-gold {
+    @apply flex items-center justify-center w-6 h-6 rounded-full;
+    background: linear-gradient(135deg, #C5A572 0%, #D4B896 100%);
+    color: #0F0F1A;
+    box-shadow: 0 2px 8px rgba(197, 165, 114, 0.4);
+  }
+
+  /* 숫자 강조 블록 */
+  .stat-number {
+    font-family: 'Inter', var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* 스크롤 애니메이션 기본 상태 */
+  .scroll-fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .scroll-fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 카운트업 숫자 */
+  .count-up {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 노이즈 텍스처 오버레이 */
+  .noise-overlay {
+    position: relative;
+  }
+
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+}
+
+/* ===== Animations ===== */
+@layer utilities {
+  /* 별 반짝임 */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* 부드러운 글로우 */
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(197, 165, 114, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(197, 165, 114, 0.5),
+                  0 0 60px rgba(197, 165, 114, 0.3);
+    }
+  }
+
+  /* 위로 떠오르는 효과 */
+  @keyframes float-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 페이드인 */
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* 좌에서 우로 슬라이드 */
+  @keyframes slide-in-left {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* 스케일업 */
+  @keyframes scale-up {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* 애니메이션 유틸리티 클래스 */
+  .animate-twinkle {
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+
+  .animate-float-up {
+    animation: float-up 0.6s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.5s ease-out forwards;
+  }
+
+  .animate-scale-up {
+    animation: scale-up 0.4s ease-out forwards;
+  }
+
+  /* Staggered animation delays */
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  .stagger-5 { animation-delay: 0.5s; }
+
+  /* 샤인/쉬머 효과 */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s infinite;
+  }
+
+  /* 무한 스크롤 마키 애니메이션 */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  /* line-clamp 유틸리티 */
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 스크롤 기반 애니메이션 */
+  .scroll-animate {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Custom Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}
+
+/* 스크롤바 숨김 유틸리티 */
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari, Opera */
+  }
+
+  /* 한글 줄바꿈 최적화 - 단어 단위로 줄바꿈 */
+  .break-keep {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+/* ===== Selection Style ===== */
+::selection {
+  background: rgba(197, 165, 114, 0.3);
+  color: var(--foreground);
+}
+
+/* ===== Reduced Motion Support (Accessibility) ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-pulse,
+  .animate-spin,
+  .animate-bounce,
+  .animate-ping,
+  .animate-twinkle,
+  .animate-glow-pulse,
+  .animate-gold-pulse,
+  .animate-float-up,
+  .animate-fade-in,
+  .animate-slide-in-left,
+  .animate-scale-up,
+  .animate-shimmer,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .scroll-animate {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Blog Content Styles ===== */
+/* 네이버 블로그 스마트에디터 스타일 - 가독성 최적화 */
+.blog-content {
+  color: #E0D8CD;
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 15px;
+  line-height: 1.9;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  letter-spacing: -0.01em;
+}
+
+.blog-content > *:first-child {
+  margin-top: 0 !important;
+}
+
+/* 제목 스타일 - 네이버 블로그처럼 눈에 띄게 */
+.blog-content h2 {
+  color: #F5EFE6;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 2.25rem 0 1rem;
+  padding: 0.625rem 0.875rem;
+  background: linear-gradient(135deg, rgba(197, 165, 114, 0.12) 0%, rgba(197, 165, 114, 0.04) 100%);
+  border-left: 3px solid #C5A572;
+  border-radius: 0 6px 6px 0;
+  line-height: 1.4;
+}
+
+.blog-content h3 {
+  color: #D4B896;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 1.75rem 0 0.75rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px dashed rgba(197, 165, 114, 0.25);
+  line-height: 1.4;
+}
+
+.blog-content h4 {
+  color: #C5A572;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 1.5rem 0 0.625rem;
+  line-height: 1.4;
+}
+
+/* 문단 - 충분한 여백으로 시원하게 */
+.blog-content p {
+  color: #E0D8CD;
+  margin-bottom: 1.75rem;
+}
+
+/* 문단 사이 추가 여백 - 줄글 느낌 방지 */
+.blog-content p + p {
+  margin-top: 0.375rem;
+}
+
+/* 제목 다음 문단은 간격 조정 */
+.blog-content h2 + p,
+.blog-content h3 + p,
+.blog-content h4 + p {
+  margin-top: 0;
+}
+
+/* 리스트/인용구 다음 문단 간격 */
+.blog-content ul + p,
+.blog-content ol + p,
+.blog-content blockquote + p {
+  margin-top: 0.5rem;
+}
+
+/* 강조 텍스트 */
+.blog-content strong {
+  color: #F5EFE6;
+  font-weight: 600;
+  background: linear-gradient(transparent 65%, rgba(197, 165, 114, 0.2) 65%);
+  padding: 0 2px;
+}
+
+.blog-content em {
+  color: #D4B896;
+  font-style: normal;
+}
+
+.blog-content a {
+  color: #C5A572;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 리스트 - 여유로운 간격 */
+.blog-content ul,
+.blog-content ol {
+  color: #E0D8CD;
+  margin: 1rem 0 1.375rem;
+  padding-left: 1.375rem;
+}
+
+.blog-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+  padding-left: 0.25rem;
+}
+
+.blog-content li::marker {
+  color: #C5A572;
+}
+
+/* 인용구 - 눈에 띄는 스타일 */
+.blog-content blockquote {
+  position: relative;
+  background: rgba(197, 165, 114, 0.06);
+  border: none;
+  border-radius: 10px;
+  padding: 1rem 1rem 1rem 2.5rem;
+  margin: 1.25rem 0;
+}
+
+.blog-content blockquote::before {
+  content: '"';
+  position: absolute;
+  left: 0.75rem;
+  top: 0.25rem;
+  font-size: 2rem;
+  color: #C5A572;
+  opacity: 0.4;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+
+.blog-content blockquote p {
+  color: #9B9BAB;
+  margin-bottom: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  font-style: italic;
+}
+
+/* 코드 */
+.blog-content code {
+  color: #C5A572;
+  background: rgba(45, 45, 68, 0.6);
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.blog-content pre {
+  background: rgba(25, 25, 45, 0.8);
+  border: 1px solid rgba(197, 165, 114, 0.1);
+  border-radius: 8px;
+  padding: 0.875rem;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+}
+
+.blog-content pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+}
+
+/* 구분선 */
+.blog-content hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(197, 165, 114, 0.25), transparent);
+  margin: 1.75rem 0;
+}
+
+/* 이미지 */
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* 테이블 */
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 14px;
+}
+
+.blog-content th,
+.blog-content td {
+  border: 1px solid rgba(197, 165, 114, 0.12);
+  padding: 0.5rem 0.625rem;
+  text-align: left;
+}
+
+.blog-content th {
+  background: rgba(197, 165, 114, 0.08);
+  color: #F5EFE6;
+  font-weight: 600;
+}
+
+.blog-content td {
+  color: #E0D8CD;
+}
